@@ -35,3 +35,9 @@ out/
 .cache/
 lancedb/
 kuzudb/
+lightrag_index/
+universal_rag/
+porter_output/
+block/
+finetune/
+

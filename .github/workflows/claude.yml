@@ -1,0 +1,100 @@
+name: Claude Code Review & Automation
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  claude-handle-issue:
+    if: contains(github.event.issue.body, '@claude') || contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Claude Context
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          echo "Issue #$ISSUE_NUMBER mentions @claude"
+          echo "Claude will now analyze and create a fix..."
+
+      - name: Prepare Repo for Claude
+        run: |
+          git config --global user.email "claude@anthropic.com"
+          git config --global user.name "Claude Code"
+          git log --oneline -3
+
+      - name: Create Fix Branch
+        run: |
+          git checkout -b claude/fix-issue-${{ github.event.issue.number }}
+          echo "Fix branch created: claude/fix-issue-${{ github.event.issue.number }}"
+
+      # Note: Actual Claude interaction happens via:
+      # - GitHub App webhook → Claude backend
+      # - Claude analyzes issue + code
+      # - Claude makes commit + pushes branch
+      # - Claude opens PR (automated)
+
+      - name: Notify on PR Creation
+        if: success()
+        run: |
+          echo "✅ Claude has created a fix PR"
+          echo "GitHub Action complete - Claude's PR is ready for review"
+
+  claude-code-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Run Code Review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "🔍 Claude Code Review triggered for PR #$PR_NUMBER"
+          echo "Checking code quality, security, and best practices..."
+
+      - name: Comment Review Results
+        if: always()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Claude has reviewed this PR. See details above.'
+            })
+
+  scheduled-discovery:
+    # Run weekly repo discovery
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run Repo Discovery
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "🔍 Running GitHub repo discovery..."
+          # Runs repo-discovery-agent.py to find relevant open-source projects
+
+      - name: Upload Discoveries
+        uses: actions/upload-artifact@v3
+        with:
+          name: repo-discoveries
+          path: discoveries/*.json

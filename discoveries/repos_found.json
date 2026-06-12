@@ -1,0 +1,230 @@
+{
+  "project": "equity_agent",
+  "industry": "FMCG",
+  "timestamp": "2026-06-12T20:52:22.908045",
+  "total_repos": 27,
+  "categories": {
+    "RAG system": [
+      {
+        "name": "RAG_Techniques",
+        "owner": "NirDiamant",
+        "url": "https://github.com/NirDiamant/RAG_Techniques",
+        "stars": 27892,
+        "forks": 3373,
+        "description": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutoria",
+        "language": "Jupyter Notebook",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "R2R",
+        "owner": "SciPhi-AI",
+        "url": "https://github.com/SciPhi-AI/R2R",
+        "stars": 7885,
+        "forks": 636,
+        "description": "SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) with a RESTful API.",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "AutoRAG",
+        "owner": "Marker-Inc-Korea",
+        "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+        "stars": 4828,
+        "forks": 403,
+        "description": "AutoRAG: An Open-Source Framework for Retrieval-Augmented Generation (RAG) Evaluation & Optimization with AutoML-Style Automation",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      }
+    ],
+    "Vector database": [
+      {
+        "name": "SocratiCode",
+        "owner": "giancarloerra",
+        "url": "https://github.com/giancarloerra/SocratiCode",
+        "stars": 2900,
+        "forks": 380,
+        "description": "Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid semantic search, polyglot depende",
+        "language": "TypeScript",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "qdrant_demo",
+        "owner": "qdrant",
+        "url": "https://github.com/qdrant/qdrant_demo",
+        "stars": 191,
+        "forks": 46,
+        "description": "Demo of the neural semantic search built with Qdrant",
+        "language": "TypeScript",
+        "updated": "2026-06-10",
+        "category": "General"
+      },
+      {
+        "name": "OpenConstructionEstimate-DDC-CWICR",
+        "owner": "datadrivenconstruction",
+        "url": "https://github.com/datadrivenconstruction/OpenConstructionEstimate-DDC-CWICR",
+        "stars": 165,
+        "forks": 43,
+        "description": "Open multilingual construction cost database for AI Agents - 55K+ work items, 27K+ resources, 30 regions. Semantic search via Qdrant vector DB",
+        "language": "HTML",
+        "updated": "2026-06-11",
+        "category": "General"
+      }
+    ],
+    "Fine-tuning": [
+      {
+        "name": "peft",
+        "owner": "huggingface",
+        "url": "https://github.com/huggingface/peft",
+        "stars": 21266,
+        "forks": 2332,
+        "description": "\ud83e\udd17 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "awesome-adapter-resources",
+        "owner": "calpt",
+        "url": "https://github.com/calpt/awesome-adapter-resources",
+        "stars": 205,
+        "forks": 9,
+        "description": "Collection of Tools and Papers related to Adapters / Parameter-Efficient Transfer Learning/ Fine-Tuning",
+        "language": "Python",
+        "updated": "2026-05-13",
+        "category": "General"
+      },
+      {
+        "name": "DePT",
+        "owner": "ShiZhengyan",
+        "url": "https://github.com/ShiZhengyan/DePT",
+        "stars": 102,
+        "forks": 15,
+        "description": "[ICLR 2024] This is the repository for the paper titled \"DePT: Decomposed Prompt Tuning for Parameter-Efficient Fine-tuning\"",
+        "language": "Python",
+        "updated": "2026-03-03",
+        "category": "General"
+      }
+    ],
+    "Finance LLM": [
+      {
+        "name": "FinRobot",
+        "owner": "AI4Finance-Foundation",
+        "url": "https://github.com/AI4Finance-Foundation/FinRobot",
+        "stars": 7248,
+        "forks": 1227,
+        "description": "FinRobot: An Open-Source AI Agent Platform for Financial Analysis using LLMs \ud83d\ude80 \ud83d\ude80 \ud83d\ude80 ",
+        "language": "Jupyter Notebook",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "awesome-ai-in-finance",
+        "owner": "georgezouq",
+        "url": "https://github.com/georgezouq/awesome-ai-in-finance",
+        "stars": 6049,
+        "forks": 711,
+        "description": "\ud83d\udd2c A curated list of awesome LLMs & deep learning strategies & tools in financial market.",
+        "language": null,
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "Financial-Analysis--Multi-Agent-Open-Source-LLM",
+        "owner": "imanoop7",
+        "url": "https://github.com/imanoop7/Financial-Analysis--Multi-Agent-Open-Source-LLM",
+        "stars": 146,
+        "forks": 33,
+        "description": "",
+        "language": "Python",
+        "updated": "2026-05-11",
+        "category": "General"
+      }
+    ],
+    "Market data": [
+      {
+        "name": "Scrapping-FMCG-Tool",
+        "owner": "vinhnguyen-22",
+        "url": "https://github.com/vinhnguyen-22/Scrapping-FMCG-Tool",
+        "stars": 2,
+        "forks": 0,
+        "description": "A tool for scraping and analyzing FMCG product data for market research and modeling",
+        "language": "Python",
+        "updated": "2025-09-29",
+        "category": "General"
+      },
+      {
+        "name": "Evereve-Product-Marketing-Analytics-Business-Growth-AWS-ETL-Automation-BI-Dashboard",
+        "owner": "data98priyanka",
+        "url": "https://github.com/data98priyanka/Evereve-Product-Marketing-Analytics-Business-Growth-AWS-ETL-Automation-BI-Dashboard",
+        "stars": 1,
+        "forks": 0,
+        "description": "\u2b50 Full Stack Analyst Project | Data ingestion- ETL-Pipeline-Automation | AWS-Analytics | \ud83c\udf97  Driving Sustainable Sales Growth and Marketing Efficiency ",
+        "language": null,
+        "updated": "2026-02-03",
+        "category": "General"
+      },
+      {
+        "name": "FMCG_Market-Research-Project",
+        "owner": "Suvojit2026",
+        "url": "https://github.com/Suvojit2026/FMCG_Market-Research-Project",
+        "stars": 0,
+        "forks": 0,
+        "description": "SQL market research project on Indian FMCG consumer data",
+        "language": null,
+        "updated": "2026-05-28",
+        "category": "General"
+      }
+    ],
+    "Data collection": [
+      {
+        "name": "Scrapling",
+        "owner": "D4Vinci",
+        "url": "https://github.com/D4Vinci/Scrapling",
+        "stars": 63242,
+        "forks": 6169,
+        "description": "\ud83d\udd77\ufe0f An adaptive Web Scraping framework that handles everything from a single request to a full-scale crawl!",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "SeleniumBase",
+        "owner": "seleniumbase",
+        "url": "https://github.com/seleniumbase/SeleniumBase",
+        "stars": 12780,
+        "forks": 1567,
+        "description": "SeleniumBase is a framework for web scraping and UI testing. CDP Mode passes every bot-detection test. Extends Playwright with stealth.",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      },
+      {
+        "name": "crawlee-python",
+        "owner": "apify",
+        "url": "https://github.com/apify/crawlee-python",
+        "stars": 9163,
+        "forks": 753,
+        "description": "Crawlee\u2014A web scraping and browser automation library for Python to build reliable crawlers. Extract data for AI, LLMs, RAG, or GPTs. Download HTML, P",
+        "language": "Python",
+        "updated": "2026-06-12",
+        "category": "General"
+      }
+    ]
+  },
+  "usage": {
+    "RAG system": "Use for: Document indexing, semantic search of annual reports",
+    "Vector database": "Use for: Store & retrieve document embeddings",
+    "Knowledge graph": "Use for: Connect entities (suppliers, competitors, products)",
+    "Fine-tuning": "Use for: Adapt LLMs to Indian FMCG terminology",
+    "Analysis framework": "Use for: Structure Porter's Five Forces output",
+    "Data collection": "Use for: Scrape financial statements, market data",
+    "PDF processing": "Use for: Convert PDFs to markdown (already done: 2,349 files)",
+    "Financial data": "Use for: Live stock prices, commodity rates",
+    "FMCG domain": "Use for: Domain knowledge on FMCG specifics",
+    "India market": "Use for: India-specific insights, regulatory data"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "description": "Claude Code settings for equity_agent - AI Porter's Five Forces analysis",
+  "hooks": {
+    "before-session-start": {
+      "description": "Load project memory and context",
+      "enabled": true,
+      "command": "echo 'Equity Agent session started - loading MASTER_CONTEXT.md and project state'"
+    },
+    "after-tool-completion": {
+      "description": "Auto-commit changes to git after file edits",
+      "enabled": false,
+      "condition": "tool == 'Edit' || tool == 'Write'",
+      "command": "cd equity_agent && git add -A && git commit -m 'Auto: Claude Code edit' 2>/dev/null || true"
+    },
+    "on-user-approval-needed": {
+      "description": "Play notification sound when Claude needs approval",
+      "enabled": true,
+      "command": "powershell -NoProfile -Command \"[System.Media.SystemSounds]::Exclamation.Play(); Start-Sleep -Milliseconds 500\""
+    },
+    "safety-check": {
+      "description": "Block dangerous commands",
+      "enabled": true,
+      "dangerous_patterns": [
+        "rm -rf /",
+        "git reset --hard",
+        "DROP TABLE",
+        "DELETE FROM",
+        "git push --force"
+      ]
+    }
+  },
+  "automation": {
+    "github": {
+      "enabled": true,
+      "repository": "sasi2anand-blip/equity_agent",
+      "branch_prefix": "claude/",
+      "auto_create_pr_on_fix": true,
+      "require_approval_before_merge": true
+    },
+    "discovery": {
+      "enabled": true,
+      "industry": "FMCG",
+      "run_frequency": "weekly",
+      "search_queries": [
+        "RAG retrieval-augmented-generation python",
+        "fine-tuning LLM",
+        "Porter five forces analysis",
+        "knowledge graph database",
+        "semantic search"
+      ]
+    },
+    "background_tasks": {
+      "enabled": true,
+      "tasks": [
+        {
+          "name": "weekly-repo-discovery",
+          "schedule": "0 0 * * 0",
+          "command": "python tools/youtube_learn.py search 'machine learning finance' --max 10"
+        },
+        {
+          "name": "daily-status-check",
+          "schedule": "0 8 * * *",
+          "command": "git status && echo 'Daily check complete'"
+        }
+      ]
+    }
+  },
+  "paths": {
+    "project_root": "C:\\Users\\DELL\\Documents\\equity_agent",
+    "markdown_source": "C:\\Users\\DELL\\Documents\\EQ\\markdown_FMCG",
+    "porter_output": "C:\\Users\\DELL\\Documents\\equity_agent\\porter_output",
+    "discoveries": "C:\\Users\\DELL\\Documents\\equity_agent\\discoveries",
+    "memory": "C:\\Users\\DELL\\.claude\\projects\\C--Users-DELL--claude\\memory"
+  },
+  "integrations": {
+    "youtube_api": {
+      "enabled": true,
+      "tool": "tools/youtube_learn.py",
+      "description": "Autonomously learn from YouTube videos - fetch transcripts, search for relevant learning content"
+    },
+    "github_api": {
+      "enabled": true,
+      "search_repos": true,
+      "description": "Search GitHub for relevant repos on demand or scheduled"
+    },
+    "langsmith": {
+      "enabled": false,
+      "description": "Track fine-tuning experiments (optional)"
+    }
+  },
+  "notifications": {
+    "sound_enabled": true,
+    "desktop_notification": true,
+    "log_to_file": "equity_agent.log",
+    "log_level": "INFO"
+  }
+}
